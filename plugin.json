@@ -1,0 +1,13 @@
+{
+  "name": { "zh": "三国霸业", "en": "Sanguo Baye" },
+  "description": { "zh": "步步高电子词典经典游戏《三国霸业》，内置原版精修数据，点按屏幕即可游玩", "en": "The classic BBK electronic dictionary game Sanguo Baye, with the original refined data built in" },
+  "author": { "name": "cxynszs1920", "url": "https://github.com/cxynszs1920" },
+  "version": "1.3.1",
+  "api": "1.2",
+  "categories": ["tool"],
+  "icon": "icon.svg",
+  "screens": ["phone", "computer"],
+  "screenshots": ["screenshot.png"],
+  "permissions": [],
+  "pages": [{ "id": "baye", "title": { "zh": "三国霸业", "en": "Sanguo Baye" }, "icon": "icon.svg", "file": "index.html" }]
+}

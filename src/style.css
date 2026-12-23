@@ -1,0 +1,475 @@
+/* ---------------------------------------------------------------------------
+ * 三国霸业 · 步步高电子词典掌机相框
+ * 全部颜色取自 NextTodo 的 --nt-* 公共主题变量，随 default / plain / paper / glass
+ * 及明暗色自动适配，不引入与本体冲突的自定义色板。
+ * --------------------------------------------------------------------------- */
+
+:root {
+  --baye-deep: var(--nt-inverse-surface);
+  --baye-rim: color-mix(in srgb, var(--nt-on-primary) 62%, transparent);
+  --baye-shell: linear-gradient(155deg, var(--nt-surface-high), var(--nt-surface-container) 58%, var(--nt-surface-low));
+  --baye-shell-edge: 0 18px 36px -20px color-mix(in srgb, var(--baye-deep) 38%, transparent),
+    0 2px 6px -2px color-mix(in srgb, var(--baye-deep) 14%, transparent),
+    inset 0 1px 0 var(--baye-rim);
+  --baye-shell-radius: 22px;
+  --baye-shell-pad-x: clamp(12px, 3vw, 20px);
+  --baye-bezel-pad: clamp(8px, 2vw, 13px);
+  --baye-bezel: color-mix(in srgb, var(--nt-inverse-surface) 82%, var(--nt-text));
+  --baye-bezel-radius: 14px;
+  /* Fixed LCD paper + dark ink in every theme and scheme: never invert in dark mode. */
+  --baye-lcd-bg: var(--nt-surface);
+  --baye-lcd-shadow: inset 0 2px 9px color-mix(in srgb, var(--baye-deep) 45%, transparent),
+    inset 0 0 0 1px color-mix(in srgb, var(--baye-rim) 18%, transparent);
+  --baye-glow: none;
+  --baye-grain: none;
+  --baye-glass: linear-gradient(125deg, color-mix(in srgb, var(--nt-on-primary) 18%, transparent) 0%,
+    color-mix(in srgb, var(--nt-on-primary) 5%, transparent) 32%, transparent 55%);
+}
+
+:root[data-scheme="dark"] {
+  --baye-deep: color-mix(in srgb, var(--nt-surface) 86%, var(--nt-outline));
+  --baye-rim: color-mix(in srgb, var(--nt-text) 18%, transparent);
+  --baye-lcd-bg: var(--nt-surface);
+  --baye-shell-edge: 0 18px 36px -20px color-mix(in srgb, var(--baye-deep) 80%, transparent),
+    inset 0 1px 0 var(--baye-rim);
+  --baye-glass: linear-gradient(125deg, color-mix(in srgb, var(--nt-text) 8%, transparent), transparent 48%);
+}
+
+/* ---------- 简洁：利落平面、细线、克制圆角 ---------- */
+:root[data-theme="plain"] {
+  --baye-shell: var(--nt-surface-low);
+  --baye-shell-edge: 0 0 0 .5px var(--nt-outline-variant);
+  --baye-shell-radius: 10px;
+  --baye-bezel-radius: 6px;
+  --baye-glow: none;
+  --baye-glass: none;
+  --baye-lcd-bg: var(--nt-surface);
+}
+:root[data-theme="plain"][data-scheme="dark"] {
+  --baye-lcd-bg: var(--nt-surface);
+}
+
+/* ---------- 纸张：暖色纸纹、墨线、衬线标题 ---------- */
+:root[data-theme="paper"] {
+  --baye-shell: linear-gradient(160deg, var(--nt-surface-container), var(--nt-surface-low));
+  --baye-shell-edge: 0 0 0 .5px color-mix(in srgb, var(--nt-outline) 42%, transparent),
+    0 10px 24px -18px color-mix(in srgb, var(--nt-text) 40%, transparent);
+  --baye-shell-radius: 8px;
+  --baye-bezel-radius: 5px;
+  --baye-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .27 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --baye-glow: none;
+  --baye-glass: none;
+  --baye-lcd-bg: var(--nt-surface);
+}
+:root[data-theme="paper"][data-scheme="dark"] {
+  --baye-lcd-bg: var(--nt-surface);
+}
+
+/* ---------- 玻璃：通透磨砂、柔和高光 ---------- */
+:root[data-theme="glass"] {
+  --baye-shell: linear-gradient(150deg,
+    color-mix(in srgb, var(--nt-group) 74%, transparent),
+    color-mix(in srgb, var(--nt-surface-low) 58%, transparent));
+  --baye-shell-edge: inset 0 1px 0 color-mix(in srgb, var(--nt-on-primary) 85%, transparent),
+    inset 0 0 0 .5px color-mix(in srgb, var(--nt-on-primary) 60%, transparent),
+    0 16px 38px -18px color-mix(in srgb, var(--baye-deep) 28%, transparent);
+  --baye-shell-radius: 26px;
+  --baye-bezel-radius: 16px;
+  --baye-glass: linear-gradient(125deg, color-mix(in srgb, var(--nt-on-primary) 30%, transparent),
+    color-mix(in srgb, var(--nt-on-primary) 6%, transparent) 36%, transparent 58%);
+  --baye-lcd-bg: var(--nt-surface);
+}
+:root[data-theme="glass"][data-scheme="dark"] {
+  --baye-shell-edge: inset 0 1px 0 color-mix(in srgb, var(--nt-text) 24%, transparent),
+    inset 0 0 0 .5px color-mix(in srgb, var(--nt-text) 12%, transparent),
+    0 18px 40px -18px color-mix(in srgb, var(--baye-deep) 75%, transparent);
+  --baye-lcd-bg: var(--nt-surface);
+}
+
+/* ---------- 页面布局 ---------- */
+.baye-card {
+  position: relative;
+  margin: 0 auto;
+  max-width: 720px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.baye-app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  min-height: calc(100vh - 24px);
+  min-height: calc(100vh - 2 * var(--nt-space));
+  min-height: calc(100dvh - 2 * var(--nt-space));
+  padding: 24px clamp(16px, 4vw, 34px) 22px;
+  isolation: isolate;
+}
+
+/* Align the heading AND the buttons with the simulator's inner black bezel edges. */
+.baye-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-left: calc(max(0px, (100% - 560px) / 2) + var(--baye-shell-pad-x) + var(--baye-bezel-pad));
+  padding-right: calc(max(0px, (100% - 560px) / 2) + var(--baye-shell-pad-x) + var(--baye-bezel-pad));
+}
+
+.baye-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.baye-heading { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.baye-title {
+  margin: 0;
+  font-family: var(--nt-title-font, var(--nt-font));
+  font-weight: var(--nt-title-weight, 700);
+  font-size: 1.22rem;
+  letter-spacing: var(--nt-title-tracking, .01em);
+  line-height: 1.2;
+  color: var(--nt-text);
+}
+.baye-version {
+  font-size: .76rem;
+  letter-spacing: .04em;
+  color: var(--nt-text-variant);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.baye-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  min-width: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--nt-radius-button);
+  background: var(--nt-primary);
+  color: var(--nt-on-primary);
+  font-size: .84rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex: none;
+  transition: opacity .16s, transform .16s;
+}
+.baye-tool svg { width: 16px; height: 16px; flex: none; }
+.baye-tool:active { transform: scale(.97); }
+.baye-tool.tonal {
+  background: var(--nt-primary-container);
+  color: var(--nt-on-primary-container);
+}
+
+.baye-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.baye-actions .baye-tool {
+  background: transparent;
+  border: 1px solid var(--nt-outline-variant);
+  border-radius: 999px;
+  color: var(--nt-text);
+}
+.baye-rotate-btn { display: none; }
+.baye-app.baye-portrait .baye-rotate-btn svg { transform: rotate(90deg); }
+
+.baye-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--nt-outline-variant);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--nt-text);
+  font-size: .8rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  flex: none;
+}
+
+/* ---------- 掌机外壳 ---------- */
+.baye-console-wrap { position: relative; width: 100%; }
+
+.baye-console {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 14px var(--baye-shell-pad-x) 13px;
+  border-radius: var(--baye-shell-radius);
+  background: var(--baye-shell);
+  box-shadow: var(--baye-shell-edge);
+  overflow: hidden;
+  transition: border-radius .25s, background .25s;
+}
+.baye-console::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--baye-grain);
+  opacity: .85;
+  pointer-events: none;
+}
+:root[data-theme="glass"] .baye-console {
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+}
+:root[data-theme="paper"] .baye-title { font-weight: 700; letter-spacing: .04em; }
+
+.baye-console-top,
+.baye-console-foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 4px;
+}
+.baye-console-top { margin-bottom: 11px; }
+.baye-console-foot { margin-top: 11px; justify-content: flex-start; }
+
+.baye-brandmark {
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--nt-text-variant) 82%, var(--nt-text));
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.baye-bezel {
+  position: relative;
+  z-index: 1;
+  padding: var(--baye-bezel-pad);
+  border-radius: var(--baye-bezel-radius);
+  background: var(--baye-bezel);
+  box-shadow: inset 0 2px 6px color-mix(in srgb, var(--baye-deep) 55%, transparent),
+    0 1px 0 var(--baye-rim);
+}
+:root[data-theme="plain"] .baye-bezel { box-shadow: none; border: .5px solid var(--nt-outline-variant); }
+
+.baye-screen {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  border-radius: max(4px, calc(var(--baye-bezel-radius) - 7px));
+  overflow: hidden;
+  background: var(--baye-lcd-bg);
+  box-shadow: var(--baye-lcd-shadow);
+}
+
+#lcd {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--baye-lcd-bg);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
+}
+
+.baye-glass {
+  position: absolute;
+  inset: 0;
+  background: var(--baye-glass);
+  pointer-events: none;
+}
+
+.baye-status {
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .01em;
+  line-height: 1.4;
+  color: var(--nt-text-variant);
+  text-align: left;
+  white-space: normal;
+}
+
+.baye-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 560px;
+  margin: -4px auto 0;
+  font-size: .76rem;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--nt-text-variant);
+}
+.baye-hint-line { display: block; }
+.baye-app.baye-mobile #hint-keys { display: none; }
+
+/* ---------- 存档面板 ---------- */
+.baye-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: color-mix(in srgb, var(--nt-surface) 56%, transparent);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.baye-sheet[hidden] { display: none; }
+
+.baye-sheet-panel {
+  width: 100%;
+  max-width: 480px;
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  border-radius: var(--baye-shell-radius);
+  background: var(--nt-group);
+  box-shadow: var(--nt-card-edge);
+  -webkit-backdrop-filter: var(--nt-card-backdrop);
+  backdrop-filter: var(--nt-card-backdrop);
+}
+.baye-sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.baye-sheet-head h3 { margin: 0; color: var(--nt-text); font-size: 1rem; font-weight: 650; }
+.baye-sheet-desc,
+.baye-sheet-note {
+  margin: 0;
+  color: var(--nt-text-variant);
+  font-size: .78rem;
+  line-height: 1.55;
+}
+.baye-sheet-note:empty { display: none; }
+
+.baye-sheet-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.baye-backup-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: min(260px, 36vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.baye-backup-empty {
+  padding: 18px 12px;
+  border: .5px dashed var(--nt-outline-variant);
+  border-radius: var(--nt-radius-small);
+  color: var(--nt-text-variant);
+  font-size: .78rem;
+  line-height: 1.5;
+  text-align: center;
+}
+.baye-backup-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border: .5px solid var(--nt-outline-variant);
+  border-radius: var(--nt-radius-small);
+  background: var(--nt-surface);
+}
+.baye-backup-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.baye-backup-meta strong { color: var(--nt-text); font-size: .82rem; font-weight: 650; }
+.baye-backup-meta span { color: var(--nt-text-variant); font-size: .72rem; }
+.baye-backup-ops { display: flex; gap: 6px; flex: none; }
+.baye-backup-ops .baye-tool { min-height: 30px; padding: 0 10px; font-size: .76rem; }
+
+.baye-transfer {
+  border: .5px solid var(--nt-outline-variant);
+  border-radius: var(--nt-radius-small);
+  padding: 8px 11px;
+  background: var(--nt-surface);
+}
+.baye-transfer summary {
+  cursor: pointer;
+  color: var(--nt-text);
+  font-size: .8rem;
+  font-weight: 600;
+  list-style: none;
+}
+.baye-transfer summary::-webkit-details-marker { display: none; }
+.baye-transfer summary::before { content: "▸ "; color: var(--nt-text-variant); }
+.baye-transfer[open] summary::before { content: "▾ "; }
+.baye-transfer-hint {
+  margin: 8px 0;
+  color: var(--nt-text-variant);
+  font-size: .74rem;
+  line-height: 1.5;
+}
+.baye-transfer-text {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  min-height: 76px;
+  padding: 8px;
+  border: .5px solid var(--nt-outline-variant);
+  border-radius: var(--nt-radius-small);
+  background: var(--nt-surface-low);
+  color: var(--nt-text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .72rem;
+  line-height: 1.45;
+}
+.baye-sheet-actions .baye-tool { min-height: 30px; padding: 0 10px; font-size: .76rem; }
+
+/* ---------- 手机竖屏放大模式：掌机外壳整体旋转 90°，占满可用区域 ---------- */
+.baye-app.baye-portrait { gap: 10px; }
+.baye-app.baye-portrait .baye-foot { display: none; }
+.baye-app.baye-portrait .baye-console-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.baye-app.baye-portrait .baye-console {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  flex: none;
+  margin: 0;
+  max-width: none;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+/* ---------- 小屏微调 ---------- */
+@media (max-width: 640px) {
+  .baye-rotate-btn { display: inline-flex; }
+  .baye-actions { display: flex; flex: none; gap: 6px; }
+  .baye-actions .baye-tool { flex: 1 1 0; min-width: 66px; padding: 0 8px; }
+  #hint-keys { display: none; }
+}
+
+@media (max-width: 420px) {
+  :root { --baye-shell-pad-x: 10px; --baye-bezel-pad: 8px; }
+  .baye-app { padding: 18px 12px 16px; gap: 14px; }
+  .baye-title { font-size: 1.08rem; }
+  .baye-console { padding: 11px var(--baye-shell-pad-x) 10px; }
+  .baye-brandmark { font-size: .62rem; letter-spacing: .1em; }
+  .baye-foot { font-size: .72rem; }
+  .baye-tool { padding: 0 11px; font-size: .8rem; }
+  .baye-actions .baye-tool { font-size: .78rem; }
+  .baye-console-foot { align-items: flex-start; }
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>三国霸业</title>
+  </head>
+  <body>
+    <div class="baye-card">
+      <main class="baye-app" id="app">
+        <header class="baye-header">
+          <div class="baye-brand">
+            <div class="baye-heading">
+              <h1 class="baye-title" id="title">三国霸业</h1>
+              <span class="baye-version" id="version"></span>
+            </div>
+          </div>
+          <div class="baye-actions">
+            <button class="baye-tool baye-rotate-btn" id="rotate-btn" type="button" aria-label="竖屏显示">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="7" y="2" width="10" height="20" rx="2" /><path d="M11 18h2" />
+              </svg>
+              <span id="rotate-label">竖屏</span>
+            </button>
+            <button class="baye-tool" id="save-btn" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 3h11l3 3v15H5z" /><path d="M8 3v6h8V3M8 21v-7h8v7" />
+              </svg>
+              <span id="save-label">存档</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="baye-console-wrap" id="console-wrap">
+          <section class="baye-console" id="console" aria-label="步步高电子词典">
+            <div class="baye-console-top">
+              <span class="baye-brandmark">SANGUO BAYE</span>
+            </div>
+            <div class="baye-bezel">
+              <div class="baye-screen">
+                <canvas id="lcd" width="480" height="288">Canvas not supported</canvas>
+                <span class="baye-glass" aria-hidden="true"></span>
+              </div>
+            </div>
+            <div class="baye-console-foot">
+              <span class="baye-status"><span id="status">游戏内存档</span></span>
+            </div>
+          </section>
+        </div>
+
+        <footer class="baye-foot">
+          <span class="baye-hint-line" id="hint"></span>
+          <span class="baye-hint-line" id="hint-sub"><span id="hint-tap">点击画面操作</span><span id="hint-keys"> · 键盘方向键 / 回车 / 空格 / H / S</span></span>
+        </footer>
+      </main>
+
+      <div class="baye-sheet" id="sheet" hidden>
+        <div class="baye-sheet-panel">
+          <div class="baye-sheet-head">
+            <h3 id="sheet-title">存档管理</h3>
+            <button class="baye-icon-btn" id="close-sheet" type="button" aria-label="关闭">关闭</button>
+          </div>
+          <p id="sheet-desc" class="baye-sheet-desc"></p>
+          <div class="baye-backup-list" id="backup-list"></div>
+          <details class="baye-transfer">
+            <summary id="transfer-summary">导入 / 导出文本（可选）</summary>
+            <p class="baye-transfer-hint" id="transfer-hint"></p>
+            <textarea class="baye-transfer-text" id="save-text" rows="5" spellcheck="false"></textarea>
+            <div class="baye-sheet-actions">
+              <button class="baye-tool tonal" id="export-btn" type="button"></button>
+              <button class="baye-tool tonal" id="copy-btn" type="button"></button>
+              <button class="baye-tool tonal" id="import-btn" type="button"></button>
+            </div>
+          </details>
+          <p class="baye-sheet-note" id="sheet-note"></p>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
